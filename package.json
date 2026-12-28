@@ -1,0 +1,70 @@
+{
+  "name": "nix-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:backend": "tsx watch --env-file-if-exists=.env apps/backend/src/server.ts",
+    "dev:dashboard": "npm run dev --workspace @nix/dashboard",
+    "build": "npm run db:generate && node scripts/package-vault.mjs && npm run typecheck && node scripts/build-backend.mjs && npm run build --workspace @nix/dashboard",
+    "vault:package": "node scripts/package-vault.mjs",
+    "vault:setup": "node scripts/setup-vault.mjs",
+    "start:backend": "node --env-file-if-exists=.env dist/backend/server.mjs",
+    "start:dashboard": "npm run start --workspace @nix/dashboard",
+    "db:generate": "prisma generate",
+    "db:migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env packages/database/src/seed.ts",
+    "owner:create": "tsx --env-file-if-exists=.env scripts/create-owner.ts",
+    "openclaw:setup": "tsx --env-file-if-exists=.env scripts/setup-openclaw.ts",
+    "openclaw:check": "tsx --env-file-if-exists=.env scripts/check-openclaw.ts",
+    "automation:setup": "tsx --env-file-if-exists=.env scripts/setup-automation.ts",
+    "automation:check": "tsx --env-file-if-exists=.env scripts/check-automation.ts",
+    "threads:setup": "tsx --env-file-if-exists=.env scripts/setup-threads.ts",
+    "threads:token": "tsx --env-file-if-exists=.env scripts/connect-threads-token.mjs --connect",
+    "threads:token:package": "node scripts/package-threads-token.mjs",
+    "db:backup": "tsx --env-file-if-exists=.env scripts/backup-database.ts",
+    "deploy:package": "node scripts/package-deploy.mjs",
+    "deploy:export-data": "tsx --env-file-if-exists=.env scripts/export-deploy-data.ts",
+    "deploy:preflight": "node deploy/preflight.mjs",
+    "test:deploy": "node --test tests/deploy.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/dashboard/tsconfig.json",
+    "lint": "eslint .",
+    "test": "tsx --test --test-concurrency=1 tests/backend.test.ts tests/core.test.ts tests/openclaw.test.ts tests/automation.test.ts tests/threads.test.ts tests/threads-token.test.mjs tests/threads-publishing.test.ts tests/telegram.test.ts tests/office.test.ts tests/vault.test.mjs",
+    "test:e2e": "node scripts/package-vault.mjs && playwright test",
+    "test:production": "tsx tests/production-smoke.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "@inquirer/prompts": "^8.0.0",
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "better-sqlite3": "^12.0.0",
+    "dotenv": "^17.0.0",
+    "fastify": "^5.12.8",
+    "tsx": "^4.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "^1.0.0",
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "^16.4.5",
+    "prettier": "^3.0.0",
+    "prisma": "7.10.1",
+    "sharp": "^0.35.5",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

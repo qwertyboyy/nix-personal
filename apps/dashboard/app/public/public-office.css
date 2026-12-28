@@ -1,0 +1,372 @@
+.public-stage {
+  height: calc(100dvh - 72px);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.public-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.public-header-actions a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d0d9c9;
+  font-size: 11px;
+  text-decoration: none;
+}
+.public-demo-label {
+  border: 1px solid #a99b6e55;
+  background: #b6a16e14;
+  border-radius: 5px;
+  padding: 7px 9px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #d4c28f;
+}
+.public-heading {
+  pointer-events: none;
+}
+.public-heading h1 {
+  font-size: clamp(26px, 2.5vw, 42px);
+  line-height: 1.05;
+}
+.public-truth-label {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #f4f5ebcf;
+  font-size: 10px;
+  color: #5a6954;
+  border: 1px solid #fff8;
+}
+.public-scenarios {
+  position: absolute;
+  top: 96px;
+  right: 28px;
+  z-index: 18;
+  padding: 16px;
+  width: 290px;
+  background: #f7f7eeda;
+  color: #405443;
+  border: 1px solid #fff9;
+  border-radius: 13px;
+  backdrop-filter: blur(14px);
+}
+.public-scenarios > p {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  margin: 0 0 12px;
+  color: #6b7a64;
+}
+.public-scenarios > div {
+  display: flex;
+  gap: 4px;
+}
+.public-scenarios button {
+  padding: 8px 11px;
+  background: #e4e9dc;
+  border: 0;
+  border-radius: 7px;
+  font-size: 10px;
+}
+.public-scenarios button[aria-pressed="true"] {
+  background: #354e3c;
+  color: #f1f0df;
+}
+.public-scenarios small {
+  display: block;
+  margin-top: 11px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.public-bottom-bar {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  max-width: calc(100% - 48px);
+}
+.public-role-dock {
+  display: flex;
+  padding: 9px;
+  gap: 3px;
+  background: #293f34ee;
+  border: 1px solid #c4d3ba44;
+  border-radius: 16px;
+  box-shadow: 0 12px 45px #31433020;
+}
+.public-role-dock button {
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  min-width: 55px;
+  padding: 7px 4px;
+  color: #d4decb;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+.public-role-dock button[aria-pressed="true"] {
+  background: #f5e9bd18;
+  border-color: #c7b98366;
+}
+.public-role-dock i,
+.public-catalogue i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 9px;
+  font-style: normal;
+  color: #263e30;
+}
+.public-role-dock span {
+  font-size: 8px;
+}
+.public-camera-tools {
+  display: flex;
+  padding: 6px;
+  background: #f6f6e9eb;
+  border: 1px solid #fff9;
+  border-radius: 10px;
+}
+.public-camera-tools button {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #53684e;
+}
+.public-camera-tools button:hover {
+  background: #dee5d5;
+}
+.public-camera-tools button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.public-inspector {
+  position: absolute;
+  z-index: 19;
+  right: 28px;
+  bottom: 175px;
+  width: 285px;
+  padding: 23px;
+  border-radius: 14px;
+  border: 1px solid #c3b67b66;
+  background: #2c4136f0;
+  box-shadow: 0 15px 45px #263d2e20;
+  backdrop-filter: blur(16px);
+}
+.public-inspector > span {
+  color: #cbb884;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+}
+.public-inspector h2 {
+  font-size: 23px;
+  margin: 12px 0;
+  color: #f0ebd6;
+}
+.public-inspector p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #d0dbc7;
+}
+.public-inspector small {
+  display: block;
+  margin-top: 16px;
+  color: #b8c5ad;
+  font-size: 9px;
+}
+.public-close {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  padding: 4px;
+  border: 0;
+  border-radius: 5px;
+  color: #bdcbb3;
+  background: transparent;
+}
+.public-catalogue {
+  position: absolute;
+  inset: 280px 30px 160px;
+  overflow-y: auto;
+  color: #40583f;
+}
+.public-catalogue > p {
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+.public-catalogue > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.public-catalogue button {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+  text-align: left;
+  padding: 20px;
+  background: #f4f5e9;
+  border: 1px solid #fff;
+  border-radius: 12px;
+}
+.public-catalogue strong {
+  font-size: 14px;
+}
+.public-catalogue button > span {
+  font-size: 11px;
+  line-height: 1.7;
+}
+.public-catalogue small {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 10px;
+  color: #6d8061;
+}
+@media (max-width: 900px) {
+  .public-catalogue > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .public-office .office-header {
+    height: 60px;
+    padding: 0 16px;
+  }
+  .public-stage {
+    height: calc(100dvh - 60px);
+  }
+  .public-header-actions {
+    gap: 10px;
+  }
+  .public-header-actions a > span,
+  .public-office .office-brand > span:last-child {
+    display: none;
+  }
+  .public-demo-label {
+    font-size: 8px;
+    letter-spacing: 0.6px;
+    padding: 6px 7px;
+  }
+  .public-office .office-zones {
+    top: 16px;
+    left: 16px;
+    max-width: calc(100% - 135px);
+  }
+  .public-office .office-zones button {
+    padding: 8px 9px;
+  }
+  .public-office .office-zones button span {
+    display: none;
+  }
+  .public-office .office-view-switch {
+    top: 18px;
+    right: 16px;
+  }
+  .public-office .office-view-switch button {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+  .public-office .public-heading {
+    top: 78px;
+    left: 18px;
+  }
+  .public-heading h1 {
+    font-size: 26px;
+  }
+  .public-heading > p {
+    font-size: 7px;
+  }
+  .public-truth-label {
+    font-size: 8px;
+    margin-top: 7px;
+  }
+  .public-scenarios {
+    top: 219px;
+    left: 18px;
+    right: 18px;
+    width: auto;
+    padding: 10px 12px;
+  }
+  .public-scenarios > p {
+    display: none;
+  }
+  .public-scenarios small {
+    margin-top: 6px;
+    font-size: 9px;
+  }
+  .public-scenarios button {
+    padding: 6px 12px;
+  }
+  .public-bottom-bar {
+    bottom: 38px;
+    max-width: calc(100% - 24px);
+    width: calc(100% - 24px);
+    flex-direction: column-reverse;
+    gap: 8px;
+    align-items: center;
+  }
+  .public-role-dock {
+    width: 100%;
+    overflow-x: auto;
+    padding: 5px;
+    border-radius: 12px;
+  }
+  .public-role-dock button {
+    min-width: 48px;
+    flex-shrink: 0;
+  }
+  .public-inspector {
+    right: 16px;
+    left: 16px;
+    bottom: 177px;
+    width: auto;
+    padding: 16px 20px;
+  }
+  .public-inspector h2 {
+    margin: 7px 0;
+    font-size: 20px;
+  }
+  .public-inspector p {
+    font-size: 11px;
+    margin: 0;
+  }
+  .public-inspector small {
+    margin-top: 8px;
+    font-size: 8px;
+  }
+  .public-office .office-stage-footer {
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+  }
+  .public-office .office-stage-footer > span {
+    font-size: 7px;
+  }
+  .public-catalogue {
+    inset: 319px 18px 170px;
+  }
+  .public-catalogue > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .public-catalogue button {
+    padding: 16px;
+  }
+}

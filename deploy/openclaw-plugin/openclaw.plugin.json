@@ -1,0 +1,19 @@
+{
+  "id": "nix-telegram-commands",
+  "name": "Nix Telegram Commands",
+  "description": "Owner-only slash commands for the existing Nix workspace and Telegram channel.",
+  "activation": {
+    "onStartup": true,
+    "onChannels": ["telegram"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "socketPath": {
+        "type": "string",
+        "default": "/opt/nifserver-ai/shared/data/telegram-bridge/commands.sock"
+      }
+    }
+  }
+}

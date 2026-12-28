@@ -1,0 +1,371 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum EmployeeStatus {
+  UNKNOWN
+  OFFLINE
+  IDLE
+  WORKING
+  THINKING
+  WAITING_APPROVAL
+  COMPLETED
+  ERROR
+}
+
+enum TaskStatus {
+  BACKLOG
+  ASSIGNED
+  IN_PROGRESS
+  REVIEW
+  COMPLETED
+  BLOCKED
+  FAILED
+  CANCELLED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum LeadStatus {
+  NEW
+  QUALIFIED
+  DRAFT_READY
+  CONTACTED
+  RESPONDED
+  NEGOTIATION
+  WON
+  LOST
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+  threadsAccount ThreadsAccount?
+}
+
+model ThreadsAccount {
+  userId String @id
+  generation String @default(uuid())
+  threadsUserId String? @unique
+  username String?
+  encryptedToken String?
+  grantedScopes String @default("[]")
+  expiresAt DateTime?
+  tokenIssuedAt DateTime?
+  verifiedAt DateTime?
+  reconnectRequired Boolean @default(false)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  oauthStates ThreadsOAuthState[]
+  publications ThreadsPublication[]
+}
+
+model ThreadsPublication {
+  taskId String @id
+  userId String
+  accountGeneration String
+  threadsUserId String
+  username String
+  state String @default("WAITING_FOR_TEXT")
+  text String?
+  containerId String?
+  mediaId String?
+  permalink String?
+  error String?
+  checks Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  account ThreadsAccount @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  @@index([state, updatedAt])
+  @@index([userId])
+}
+
+model ThreadsOAuthState {
+  stateHash String @id
+  userId String
+  generation String
+  sessionHash String
+  browserHash String
+  expiresAt DateTime
+  account ThreadsAccount @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  @@index([expiresAt])
+}
+
+model ThreadsDeletionReceipt {
+  codeHash String @id
+  subjectHash String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  @@index([expiresAt])
+  @@index([subjectHash, createdAt])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@index([userId])
+}
+
+model Agent {
+  id              String         @id
+  name            String
+  role            String
+  description     String
+  openclawAgentId String?
+  department      String
+  status          EmployeeStatus @default(UNKNOWN)
+  statusUpdatedAt DateTime?
+  createdAt       DateTime       @default(now())
+  tasks           Task[]
+  approvals       Approval[]
+  activityLogs    ActivityLog[]
+  routines        Routine[]
+
+  @@index([openclawAgentId])
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @default("")
+  status      String   @default("PLANNED")
+  createdAt   DateTime @default(now())
+  tasks       Task[]
+}
+
+model Task {
+  id              String        @id @default(cuid())
+  clientRequestId String? @unique
+  title           String
+  description     String        @default("")
+  assignedAgentId String?
+  projectId       String?
+  priority        Priority      @default(MEDIUM)
+  status          TaskStatus    @default(BACKLOG)
+  deadline        DateTime?
+  result          String?
+  source          String        @default("DASHBOARD")
+  nixRole         String?
+  telegramDeliveryRequested Boolean @default(false)
+  threadsDraftRequested Boolean @default(false)
+  openclawRunId   String?        @unique
+  openclawSessionId String?
+  executionState String @default("NONE")
+  executionKey String? @unique
+  executionJobId String? @unique
+  executionRequestedAt DateTime?
+  executionError String?
+  threadsPublishRequested Boolean @default(false)
+  threadsPublication ThreadsPublication?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  assignedAgent   Agent?        @relation(fields: [assignedAgentId], references: [id], onDelete: Restrict)
+  project         Project?      @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  events          TaskEvent[]
+  approvals       Approval[]
+  activityLogs    ActivityLog[]
+  routineRun RoutineRun?
+  meeting Meeting?
+
+  @@index([assignedAgentId, status])
+  @@index([status, createdAt])
+  @@index([projectId])
+  @@index([executionState, createdAt])
+}
+
+model Meeting {
+  id String @id @default(cuid())
+  taskId String @unique
+  topic String
+  agenda String
+  participants String
+  createdAt DateTime @default(now())
+  task Task @relation(fields: [taskId], references: [id], onDelete: Restrict)
+  @@index([createdAt])
+}
+
+model AutomationSettings {
+  id String @id @default("workspace")
+  instanceId String @unique @default(uuid())
+  telegramTo String?
+  telegramAccountId String @default("default")
+  telegramAuthorizedAt DateTime?
+  updatedAt DateTime @updatedAt
+}
+
+model Routine {
+  id String @id @default(cuid())
+  clientRequestId String? @unique
+  agentId String
+  nixRole String?
+  kind String @default("AGENT_TASK")
+  instruction String
+  timeOfDay String @default("08:00")
+  timezone String @default("Asia/Jakarta")
+  enabled Boolean @default(true)
+  version Int @default(1)
+  syncedVersion Int @default(0)
+  cronJobId String? @unique
+  syncError String?
+  nextRunAt DateTime?
+  lastRunAt DateTime?
+  lastRunStatus String?
+  deliveryStatus String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Restrict)
+  runs RoutineRun[]
+  @@index([enabled, agentId])
+}
+
+model TelegramCommandReceipt {
+  requestId String @id
+  fingerprint String
+  response String
+  createdAt DateTime @default(now())
+}
+
+model RoutineRun {
+  id String @id @default(cuid())
+  routineId String
+  runKey String
+  taskId String @unique
+  createdAt DateTime @default(now())
+  routine Routine @relation(fields: [routineId], references: [id], onDelete: Restrict)
+  task Task @relation(fields: [taskId], references: [id], onDelete: Restrict)
+  @@unique([routineId, runKey])
+}
+
+model TaskEvent {
+  id          String   @id @default(cuid())
+  taskId      String
+  eventType   String
+  description String
+  createdAt   DateTime @default(now())
+  task        Task     @relation(fields: [taskId], references: [id], onDelete: Restrict)
+
+  @@index([taskId, createdAt])
+}
+
+model Campaign {
+  id             String   @id @default(cuid())
+  name           String
+  targetMarket   String
+  targetServices String
+  keywords       String
+  platform       String
+  status         String   @default("DRAFT")
+  createdAt      DateTime @default(now())
+  leads          Lead[]
+}
+
+model Lead {
+  id                 String         @id @default(cuid())
+  campaignId         String?
+  businessName       String
+  username           String?
+  contactInfo        String?
+  platform           String
+  sourceUrl          String
+  country            String?
+  content            String
+  serviceRequirement String?
+  leadScore          Int?
+  qualificationReason String?
+  verifiedFacts      String?
+  estimates          String?
+  status             LeadStatus     @default(NEW)
+  createdAt          DateTime       @default(now())
+  campaign           Campaign?      @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  activities         LeadActivity[]
+  outreachDrafts     OutreachDraft[]
+
+  @@index([status, createdAt])
+  @@index([campaignId])
+}
+
+model LeadActivity {
+  id           String   @id @default(cuid())
+  leadId       String
+  activityType String
+  description  String
+  createdAt    DateTime @default(now())
+  lead         Lead     @relation(fields: [leadId], references: [id], onDelete: Restrict)
+
+  @@index([leadId, createdAt])
+}
+
+model OutreachDraft {
+  id             String         @id @default(cuid())
+  leadId         String
+  channel        String
+  content        String
+  approvalStatus ApprovalStatus @default(PENDING)
+  createdAt      DateTime       @default(now())
+  lead           Lead           @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  approvals      Approval[]
+
+  @@index([leadId])
+}
+
+model Approval {
+  id              String         @id @default(cuid())
+  agentId         String?
+  taskId          String?
+  outreachDraftId String?
+  actionType      String
+  payload         String
+  status          ApprovalStatus @default(PENDING)
+  approvedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  agent           Agent?         @relation(fields: [agentId], references: [id], onDelete: Restrict)
+  task            Task?          @relation(fields: [taskId], references: [id], onDelete: Restrict)
+  outreachDraft   OutreachDraft? @relation(fields: [outreachDraftId], references: [id], onDelete: Restrict)
+
+  @@index([status, createdAt])
+  @@index([agentId])
+  @@index([taskId])
+  @@index([outreachDraftId])
+}
+
+model ActivityLog {
+  id           String   @id @default(cuid())
+  agentId      String?
+  taskId       String?
+  activityType String
+  details      String
+  createdAt    DateTime @default(now())
+  agent        Agent?   @relation(fields: [agentId], references: [id], onDelete: Restrict)
+  task         Task?    @relation(fields: [taskId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt])
+  @@index([agentId])
+  @@index([taskId])
+}

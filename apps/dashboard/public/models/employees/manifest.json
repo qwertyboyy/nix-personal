@@ -1,0 +1,42 @@
+{
+  "license": "CC0-1.0",
+  "creator": "Quaternius",
+  "source": "https://quaternius.com/packs/universalbasecharacters.html",
+  "models": [
+    {
+      "file": "nix.glb",
+      "bytes": 1971628,
+      "sha256": "eb8699e7f4054ed8ba90112d6bcb54f3455312c6a6fed80d3e4717d5b67dfafa",
+      "source": "Superhero_Male_FullBody.gltf",
+      "hair": "Hair_SimpleParted"
+    },
+    {
+      "file": "researcher.glb",
+      "bytes": 1958820,
+      "sha256": "b03a2c07917c36d1a66e6f052fa7796918b06a58af0c3c6c85f916109aeb7de6",
+      "source": "Superhero_Male_FullBody.gltf",
+      "hair": "Hair_Buzzed"
+    },
+    {
+      "file": "sales.glb",
+      "bytes": 1997260,
+      "sha256": "1b931b2b64c447c3c0863b24a3ea6c6e7f3e04876fa4f2e941261092f7088256",
+      "source": "Superhero_Male_FullBody.gltf",
+      "hair": "Hair_SimpleParted"
+    },
+    {
+      "file": "creator.glb",
+      "bytes": 2274516,
+      "sha256": "3423d0a36b33f39149d5d794cc7cc0e8e607becac5a9335422239e4fa794daa6",
+      "source": "Superhero_Female_FullBody.gltf",
+      "hair": "Hair_Buns"
+    },
+    {
+      "file": "analyst.glb",
+      "bytes": 2257884,
+      "sha256": "a6d4f8fc1c3817a2e22a365635ff669e2058b525a4ae4eb58e717fc9efee8cda",
+      "source": "Superhero_Female_FullBody.gltf",
+      "hair": "Hair_Long"
+    }
+  ]
+}

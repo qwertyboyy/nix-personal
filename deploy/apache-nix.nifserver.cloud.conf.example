@@ -1,0 +1,11 @@
+# REVIEW ONLY. Not an installation instruction.
+# User's existing Tunnel targets 127.0.0.1:8090, which already has a listener.
+# Identify that listener and inspect its routing before choosing an ingress.
+# Port 80 below is illustrative; do not change Apache Listen or existing vhosts.
+# Requires approval before any Apache/Cloudflare configuration change.
+<VirtualHost *:80>
+    ServerName nix.nifserver.cloud
+    ProxyPreserveHost On
+    ProxyPass / http://127.0.0.1:3200/
+    ProxyPassReverse / http://127.0.0.1:3200/
+</VirtualHost>
